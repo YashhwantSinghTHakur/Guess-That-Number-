@@ -1,63 +1,18 @@
+# Guess That Number
 
-# 🎲 Guess That Number! 🧠
+Two terminal games explore input validation, random choices and narrowing a search range. Run them from the repository root with Python 3 in a UTF-8 terminal. Both use only the standard library.
 
-Welcome to the most thrilling number-guessing extravaganza this side of the command line!
+## Play
 
-## 🌟 What's This All About?
+- **Guess the computer's number** — run `python user_guessing_game.py`. Enter 1, 2 or 3. Each valid round updates the score. Choose Y to play again or Q to quit.
+- **Let the computer guess** — run `python computer_guessing_game.py`. Think of a number from 1 through 100. Enter L when the guess is too low, H when too high and C when correct.
 
-You have two exciting games to test your guessing skills and challenge the computer:
+## Design and checks
 
-1. **User Guessing Game**: Try to guess which number the computer is thinking of!
-2. **Computer Guessing Game**: Let the computer guess your secret number, and see how fast it can get it right!
+Each script owns its input loop and round state. The first compares a guess with a random draw. The second updates the lower or upper bound based on feedback.
 
-## ✨ Fabulous Features
+Run `python -m unittest discover -s tests -v`. The tests supply deterministic input and random draws without an interactive terminal.
 
-- **User Guessing Game**:
-  - Face off against a computer with an impeccable poker face
-  - Track your wins (and those pesky computer wins too)
-  - Play round after round until your psychic powers need a recharge
-- **Computer Guessing Game**:
-  - You think of a number, and the computer will try to guess it
-  - Give the computer hints to guide it: Too Low, Too High, or Correct
-  - See how many attempts the computer needs to guess your number
+## Next steps
 
-## 🕹️ How to Play
-
-### User Guessing Game
-
-1. Run the game: `python user_guessing_game.py`
-2. Guess the number the computer is thinking (between 1 and 3)
-3. Celebrate your wins or get ready for another round!
-
-### Computer Guessing Game
-
-1. Run the game: `python computer_guessing_game.py`
-2. Think of a number between 1 and 100
-3. Let the computer guess, and provide feedback: Too Low, Too High, or Correct
-
-## 🛠️ What You'll Need
-
-- Python 3.x (No snakes were harmed in the making of these games)
-- A sense of humor (essential for the inevitable winning or losing streaks)
-
-## 🚀 Start Playing
-
-Ready to test your guessing skills? Start the games with these commands:
-
-- For the **User Guessing Game**:
-  ```bash
-  python user_guessing_game.py
-  ```
-
-- For the **Computer Guessing Game**:
-  ```bash
-  python computer_guessing_game.py
-  ```
-
-## 🤝 Contribute
-
-Got some magical ideas to improve the games? Submit a pull request! We welcome all feedback and contributions.
-
-## 📜 Licensing
-
-This project is licensed under the MIT License.
+Separate game rules from prompts, replace recursive replay with an outer loop and compare randomized guesses with a midpoint strategy. See [LICENSE](LICENSE) for reuse terms.
